@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16213a">
+<title>אבא חי · טבלת המעקב שלי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#16213a; --ink:#1a2233; --bg:#f7f9f8; --card:#ffffff; --rule:#cfd6d2;
+  --amber:#f0a63c; --amber-ink:#c97a12; --amber-text:#985b0a;
+  --green:#2f7d5b; --green-bg:#e5f4e4; --red:#b5432f; --red-bg:#fbebeb; --muted:#5d6676;
+  --body:'Frank Ruhl Libre', Georgia, serif; --display:'Karantina','Frank Ruhl Libre',serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* header */
+.top{background:var(--night);color:#fff;padding:22px 18px 26px}
+.top-inner{max-width:640px;margin:0 auto}
+.brand{font-family:var(--display);font-size:22px;letter-spacing:.5px;color:var(--amber);margin:0}
+.hello{font-family:var(--display);font-size:46px;line-height:1;margin:6px 0 4px}
+.sub{margin:0;color:#c9d1e0;font-size:16px}
+.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:18px 0 6px}
+.dot{aspect-ratio:1;border-radius:50%;background:#2a3757;border:0;padding:0;cursor:pointer}
+.dot.prep{background:#3a4a70}
+.dot.clean{background:var(--amber)}
+.dot.slip{background:#e07a62}
+.dot.done-prep{background:#8fa3cc}
+.dot.today{box-shadow:0 0 0 2px var(--night),0 0 0 4px #fff}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#c9d1e0;margin:0}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;vertical-align:middle;background:var(--c)}
+
+.stats{max-width:640px;margin:-14px auto 0;padding:0 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
+.stat{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-family:var(--display);font-size:34px;line-height:1;color:var(--night)}
+.stat small{color:var(--muted);font-size:13px}
+
+main{max-width:640px;margin:0 auto;padding:18px 12px 40px}
+h2{font-family:var(--display);font-size:30px;margin:22px 4px 8px;color:var(--night)}
+
+/* day cards */
+.day{background:var(--card);border:1px solid var(--rule);border-radius:12px;margin:0 0 8px;overflow:hidden}
+.day.is-today{border:2px solid var(--amber)}
+.day.locked{opacity:.55}
+.day-head{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:12px 14px;text-align:right;cursor:pointer}
+.num{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:24px;background:#eef1f0;color:var(--night)}
+.day.clean .num{background:var(--amber);color:var(--night)}
+.day.slip .num{background:var(--red-bg);color:var(--red)}
+.day.prep-done .num{background:var(--night);color:#fff}
+.title{flex:1;min-width:0}
+.title strong{display:block;font-size:17px;line-height:1.3}
+.title span{font-size:13px;color:var(--muted)}
+.chev{flex:none;transition:transform .2s;color:var(--muted)}
+.day.open .chev{transform:rotate(180deg)}
+.day-body{display:none;padding:0 14px 16px;border-top:1px solid #eef1f0}
+.day.open .day-body{display:block}
+.q{background:#f3f5fa;border-inline-start:4px solid var(--night);padding:10px 12px;border-radius:6px;margin:14px 0 12px;font-size:16px}
+.q em{font-style:normal;font-size:13px;color:var(--muted);display:block}
+.checks{display:grid;gap:6px;margin:0 0 12px}
+.check{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;cursor:pointer;min-height:48px}
+.check input{width:22px;height:22px;accent-color:var(--night);flex:none}
+.check:has(input:checked){background:#f3f5fa;border-color:var(--night)}
+fieldset{border:0;padding:0;margin:0 0 12px}
+legend{font-weight:700;font-size:15px;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--rule);border-radius:8px;cursor:pointer;font-weight:700}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input[value=clean]:checked){background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.seg label:has(input[value=slip]:checked){background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.seg label:has(input:focus-visible){outline:3px solid var(--amber)}
+.slip-note{display:none;background:var(--red-bg);border-radius:8px;padding:10px 12px;font-size:15px;margin:0 0 12px}
+.day.slip .slip-note{display:block}
+.range-row{display:flex;align-items:center;gap:10px}
+.range-row input{flex:1;accent-color:var(--amber-ink);height:32px}
+.range-row output{font-family:var(--display);font-size:28px;width:34px;text-align:center}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+textarea{width:100%;min-height:72px;border:1px solid var(--rule);border-radius:8px;padding:10px;resize:vertical;background:#fff}
+
+/* settings */
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px}
+.panel label{display:block;font-weight:700;font-size:15px;margin:0 0 4px}
+.panel input{width:100%;border:1px solid var(--rule);border-radius:8px;padding:10px;min-height:46px;background:#fff;margin-bottom:12px}
+.panel p{font-size:14px;color:var(--muted);margin:0 0 12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--night);background:var(--night);color:#fff;border-radius:8px;padding:10px 16px;min-height:46px;cursor:pointer;font-weight:700}
+.btn.ghost{background:#fff;color:var(--night)}
+.toast{position:fixed;inset-inline:12px;bottom:16px;max-width:420px;margin:0 auto;background:var(--night);color:#fff;padding:12px 16px;border-radius:10px;text-align:center;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+
+/* onboarding */
+.welcome{max-width:520px;margin:28px auto;padding:0 16px}
+.welcome .panel{padding:20px}
+.welcome h1{font-family:var(--display);font-size:44px;line-height:1;margin:0 0 8px;color:var(--night)}
+.finish{background:var(--night);color:#fff;border-radius:12px;padding:18px;margin:0 0 16px}
+.finish h3{font-family:var(--display);font-size:34px;margin:0 0 6px;color:var(--amber)}
+.finish p{margin:0}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (min-width:600px){.hello{font-size:56px}.dots{grid-template-columns:repeat(30,1fr)}}
+</style>
+</head>
+<body>
+
+<div id="onboard" class="welcome" hidden>
+  <div class="panel">
+    <p class="brand" style="color:var(--amber-ink)">אבא חי</p>
+    <h1>טבלת המעקב שלך</h1>
+    <p>30 יום, שורה אחת לכל יום. סימון קצר כל ערב, אחרי ההקלטה. הטבלה נשמרת רק בטלפון הזה, ואף אחד אחר לא רואה אותה.</p>
+    <label for="ob-name">איך לקרוא לך?</label>
+    <input id="ob-name" autocomplete="given-name" placeholder="השם שלך">
+    <label for="ob-start">מתי התחלת את התוכנית (יום 1)?</label>
+    <input id="ob-start" type="date">
+    <label for="ob-money">כמה הוצאת בחודש על וויד? (₪, לא חובה)</label>
+    <input id="ob-money" type="number" inputmode="numeric" min="0" placeholder="למשל 600">
+    <button class="btn" id="ob-go" type="button">בוא נתחיל</button>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="top-inner">
+      <p class="brand">אבא חי</p>
+      <p class="hello" id="hello"></p>
+      <p class="sub" id="sub"></p>
+      <div class="dots" id="dots" aria-label="30 הימים"></div>
+      <p class="legend">
+        <span style="--c:#8fa3cc">הכנה</span>
+        <span style="--c:var(--amber)">יום נקי</span>
+        <span style="--c:#e07a62">מעידה</span>
+      </p>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b id="s-clean">0</b><small>ימים נקיים</small></div>
+    <div class="stat"><b id="s-rec">0</b><small>הקלטות</small></div>
+    <div class="stat"><b id="s-money">0</b><small>₪ שנשארו אצלך</small></div>
+  </div>
+
+  <main>
+    <div id="finish" class="finish" hidden>
+      <h3>עשית 30 יום.</h3>
+      <p>עכשיו תפתח את ההקלטה הראשונה שלך, מיום 1, ותצפה בה. ואז תקליט תשובה לעצמך של אז.</p>
+    </div>
+
+    <h2>שבוע 1 · הכנה</h2>
+    <div id="week1"></div>
+    <h2>שבועות 2–4 · בלי</h2>
+    <div id="weeks"></div>
+
+    <h2>הגדרות וגיבוי</h2>
+    <div class="panel">
+      <label for="set-name">שם</label>
+      <input id="set-name">
+      <label for="set-start">תאריך יום 1</label>
+      <input id="set-start" type="date">
+      <label for="set-money">הוצאה חודשית על וויד (₪)</label>
+      <input id="set-money" type="number" inputmode="numeric" min="0">
+      <p>הטבלה שמורה רק בדפדפן של הטלפון הזה. עוברים טלפון או דפדפן? לוחצים "העתק גיבוי", שומרים את הקוד (למשל בהודעה לעצמך), ובטלפון החדש לוחצים "שחזר מגיבוי".</p>
+      <div class="btns">
+        <button class="btn" id="b-export" type="button">העתק גיבוי</button>
+        <button class="btn ghost" id="b-import" type="button">שחזר מגיבוי</button>
+      </div>
+    </div>
+  </main>
+  <footer>אבא חי · הטבלה הזאת שלך בלבד</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var KEY='abahai-tracker-v1';
+var DAYS=[
+ {t:"ברוך הבא: למה נכשלת עד עכשיו",q:"איך הכל התחיל?",task:"הקלטתי תשובה לשאלת הערב"},
+ {t:"דוקותרפיה: איך מקליטים",q:"תוך כדי עישון: מה קורה לך בגוף ובראש?",task:"הקלטתי תוך כדי עישון"},
+ {t:"תפריט הדופמין: מה בא במקום",q:"מה הוויד נותן לך? תהיה הוגן איתו.",task:"מילאתי את תפריט הדופמין"},
+ {t:"הבית כצוות: לספר בלי להתפרק",q:"מה הוויד לוקח ממך, חוץ מכסף?",task:"סיפרתי בבית, עם בקשה אחת"},
+ {t:"14 הימים וכפתור ה-90 שניות",q:"רגע עם הילדים שפספסת בגלל הג'וינט. איך היית רוצה שייראה?",task:"תרגלתי את כפתור ה-90 שניות"},
+ {t:"סוגרים את הדלתות האחוריות",q:"תדבר עם הוויד כמו עם חבר ישן. למה נפרדים?",task:"עברתי על רשימת יום ה-0"},
+ {t:"טקס הפרידה",q:"מכתב פרידה: תודה, מה זה לקח, ולמען מי אתה הולך.",task:"עשיתי את טקס הפרידה וזרקתי את הציוד"},
+ {t:"היום הראשון בלי",q:"איך עבר הערב הראשון?"},
+ {t:"שינה בלי ג'וינט",q:"מה חלמת, ואיך התעוררת?"},
+ {t:"ימי השיא",q:"מה הכי קשה עכשיו?"},
+ {t:"הילדים רואים אותך",q:"רגע אחד היום עם הילדים שהיית נוכח בו."},
+ {t:"סופש ראשון",q:"מה התכנית לשישי בערב?"},
+ {t:"גלי החשק",q:"תקליט תוך כדי גל, אם היה היום."},
+ {t:"שבוע נקי",q:"מה השתנה השבוע?"},
+ {t:"הגוף מתחיל להשתנות",q:"מה אתה מרגיש בגוף שלא הרגשת מזמן?"},
+ {t:"כעס בבית",q:"מתי כעסת השבוע, ומה היה מתחת?"},
+ {t:"ריצה: שלב האינטרוולים",q:"תקליט מיד אחרי הריצה."},
+ {t:"בן או בת הזוג",q:"מה היית רוצה להגיד לה ועוד לא אמרת?"},
+ {t:"ממה ברחת",q:"ממה הוויד עזר לך לברוח?"},
+ {t:"שעמום",q:"מתי השתעממת השבוע, ומה עשית?"},
+ {t:"שבועיים נקי",q:"תצפה בהקלטה מיום 8. מה אתה רואה?"},
+ {t:"מי אתה בלי הג'וינט",q:"איך היית מתאר את עצמך היום?"},
+ {t:"חברים ומסיבות",q:"מי מהחברים מקשה עליך, ולמה?"},
+ {t:"ערבים שהם שלך",q:"מה הערב הכי טוב שהיה לך החודש?"},
+ {t:"הסיפור שסיפרת לעצמך",q:"באיזה תירוץ הפסקת להאמין?"},
+ {t:"מלכודת \"רק אחד\"",q:"מה יקרה אם תעשן רק אחד? תספר את הסרט עד הסוף."},
+ {t:"מפת הסיכונים להמשך",q:"שלושה רגעים שעליהם תשמור בחודשים הקרובים."},
+ {t:"הכסף חוזר",q:"על מה תוציא את הכסף שחסכת?"},
+ {t:"מכתב לילדים",q:"מה תרצה שהילדים יידעו עליך כשיגדלו?"},
+ {t:"צפייה ביום 1",q:"תצפה בהקלטה הראשונה ותענה לעצמך מאז."}
+];
+
+function load(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}}
+var mem=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){mem=state}}
+var state=load();
+
+function $(id){return document.getElementById(id)}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show')},2200)}
+function todayISO(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+function dayNum(){
+  if(!state||!state.start)return 1;
+  var a=new Date(state.start+'T00:00:00'),b=new Date(todayISO()+'T00:00:00');
+  return Math.floor((b-a)/864e5)+1;
+}
+function d(n){state.days=state.days||{};return state.days[n]=state.days[n]||{}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+// URL params let the welcome message prefill the name: tracker.html?n=דני
+var params=new URLSearchParams(location.search);
+
+function onboard(){
+  $('onboard').hidden=false;$('app').hidden=true;
+  $('ob-name').value=params.get('n')||'';
+  $('ob-start').value=params.get('s')||todayISO();
+  $('ob-go').onclick=function(){
+    state={name:$('ob-name').value.trim(),start:$('ob-start').value||todayISO(),monthly:+$('ob-money').value||0,days:{}};
+    save();start();
+  };
+}
+
+function render(){
+  var today=dayNum(), cleanN=0, recN=0;
+  for(var i=1;i<=30;i++){var x=(state.days||{})[i]||{};if(i>7&&x.status==='clean')cleanN++;if(x.recorded)recN++;}
+  var money=Math.round((state.monthly||0)/30*cleanN);
+
+  $('hello').textContent=state.name?('היי '+state.name):'היי';
+  $('sub').textContent= today<1?'התוכנית מתחילה בקרוב.':today>30?'סיימת את 30 הימים.':('היום יום '+today+' מתוך 30'+(today<=7?' · שבוע ההכנה':''));
+  $('s-clean').textContent=cleanN;$('s-rec').textContent=recN;$('s-money').textContent=money.toLocaleString('he-IL');
+  $('finish').hidden=!(today>30||((state.days||{})[30]||{}).recorded);
+
+  var dots='';
+  for(var n=1;n<=30;n++){
+    var x=(state.days||{})[n]||{},cls='dot';
+    if(n<=7){cls+=(x.recorded||x.task)?' done-prep':' prep'}
+    else if(x.status==='clean')cls+=' clean'; else if(x.status==='slip')cls+=' slip';
+    if(n===today)cls+=' today';
+    dots+='<button type="button" class="'+cls+'" data-go="'+n+'" aria-label="יום '+n+'"></button>';
+  }
+  $('dots').innerHTML=dots;
+
+  $('week1').innerHTML='';$('weeks').innerHTML='';
+  for(var k=1;k<=30;k++)(k<=7?$('week1'):$('weeks')).appendChild(card(k,today));
+}
+
+function card(n,today){
+  var x=(state.days||{})[n]||{},info=DAYS[n-1],prep=n<=7,locked=n>today&&today>=1;
+  var el=document.createElement('section');
+  var cls='day';
+  if(n===today)cls+=' is-today open';
+  if(locked)cls+=' locked';
+  if(!prep&&x.status==='clean')cls+=' clean';
+  if(!prep&&x.status==='slip')cls+=' slip';
+  if(prep&&(x.recorded&&x.task))cls+=' prep-done';
+  el.className=cls;el.id='day-'+n;
+
+  var status=prep?(x.recorded&&x.task?'הושלם':(x.watched||x.recorded||x.task?'בתהליך':'')):(x.status==='clean'?'יום נקי':x.status==='slip'?'מעידה · ממשיכים':'');
+  var sub=[n===today?'היום':'',locked?'ייפתח ביום '+n:status].filter(Boolean).join(' · ');
+
+  var html='<button type="button" class="day-head" aria-expanded="'+(n===today)+'" aria-controls="b-'+n+'">'+
+    '<span class="num">'+n+'</span><span class="title"><strong>'+esc(info.t)+'</strong><span>'+esc(sub)+'</span></span>'+
+    '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>'+
+    '<div class="day-body" id="b-'+n+'">'+
+    '<p class="q"><em>שאלת ההקלטה של הערב</em>'+esc(info.q)+'</p><div class="checks">'+
+    chk(n,'watched','צפיתי בסרטון של היום',x,locked)+
+    chk(n,'recorded','הקלטתי את עצמי',x,locked)+
+    (prep?chk(n,'task',info.task,x,locked):'')+'</div>';
+
+  if(!prep){
+    html+='<fieldset'+(locked?' disabled':'')+'><legend>איך עבר היום?</legend><div class="seg">'+
+      '<label><input type="radio" name="st-'+n+'" value="clean"'+(x.status==='clean'?' checked':'')+' data-n="'+n+'" data-k="status">יום נקי</label>'+
+      '<label><input type="radio" name="st-'+n+'" value="slip"'+(x.status==='slip'?' checked':'')+' data-n="'+n+'" data-k="status">מעדתי</label></div></fieldset>'+
+      '<p class="slip-note">ג\'וינט אחד לא מוחק את הדרך. תקליט עכשיו מה קרה לפני, בלי שיפוט, ותמשיך מחר מהיום שבו אתה נמצא. לא מתחילים מההתחלה.</p>'+
+      '<fieldset'+(locked?' disabled':'')+'><legend><label for="cr-'+n+'">החשק הכי חזק היום</label></legend><div class="range-row">'+
+      '<input type="range" id="cr-'+n+'" min="0" max="10" step="1" value="'+(x.craving!=null?x.craving:0)+'" data-n="'+n+'" data-k="craving">'+
+      '<output for="cr-'+n+'">'+(x.craving!=null?x.craving:0)+'</output></div><div class="scale"><span>בכלל לא</span><span>הכי חזק שיש</span></div></fieldset>';
+  }
+  html+='<label for="nt-'+n+'" style="font-weight:700;font-size:15px">משפט אחד על היום (לא חובה)</label>'+
+    '<textarea id="nt-'+n+'" data-n="'+n+'" data-k="note"'+(locked?' disabled':'')+'>'+esc(x.note||'')+'</textarea></div>';
+  el.innerHTML=html;
+  return el;
+}
+function chk(n,k,label,x,locked){
+  return '<label class="check"><input type="checkbox" data-n="'+n+'" data-k="'+k+'"'+(x[k]?' checked':'')+(locked?' disabled':'')+'>'+esc(label)+'</label>';
+}
+
+function bind(){
+  document.addEventListener('click',function(e){
+    var head=e.target.closest('.day-head');
+    if(head){var c=head.parentNode,o=!c.classList.contains('open');c.classList.toggle('open',o);head.setAttribute('aria-expanded',o);return}
+    var go=e.target.closest('[data-go]');
+    if(go){var el=$('day-'+go.dataset.go);el.classList.add('open');el.querySelector('.day-head').setAttribute('aria-expanded','true');el.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+  document.addEventListener('change',function(e){
+    var t=e.target,n=t.dataset.n,k=t.dataset.k;if(!n||!k)return;
+    var x=d(n);
+    if(t.type==='checkbox')x[k]=t.checked;
+    else if(t.type==='radio')x[k]=t.value;
+    else if(t.type==='range')x[k]=+t.value;
+    else x[k]=t.value;
+    save();
+    var open=n;render();var el=$('day-'+open);el.classList.add('open');el.querySelector('.day-head').setAttribute('aria-expanded','true');
+    if(k==='status'&&t.value==='clean')toast('עוד יום נקי. כל הכבוד.');
+    else if(k==='status')toast('נרשם. ממשיכים מחר.');
+    else toast('נשמר');
+  });
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.type==='range'){t.nextElementSibling.textContent=t.value}
+    if(t.tagName==='TEXTAREA'&&t.dataset.n){d(t.dataset.n).note=t.value;save()}
+  });
+  $('set-name').onchange=function(){state.name=this.value.trim();save();render()};
+  $('set-start').onchange=function(){if(this.value){state.start=this.value;save();render()}};
+  $('set-money').onchange=function(){state.monthly=+this.value||0;save();render()};
+  $('b-export').onclick=function(){
+    var code=btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+    var done=function(){toast('הגיבוי הועתק. תשמור אותו במקום בטוח.')};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(done,function(){prompt('תעתיק את הקוד הזה:',code)});
+    else prompt('תעתיק את הקוד הזה:',code);
+  };
+  $('b-import').onclick=function(){
+    var code=prompt('תדביק כאן את קוד הגיבוי:');if(!code)return;
+    try{var s=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!s.start)throw 0;state=s;save();start();toast('הטבלה שוחזרה')}
+    catch(e){toast('הקוד לא תקין. תבדוק שהעתקת את כולו.')}
+  };
+}
+
+function start(){
+  $('onboard').hidden=true;$('app').hidden=false;
+  $('set-name').value=state.name||'';$('set-start').value=state.start;$('set-money').value=state.monthly||'';
+  render();
+  var t=dayNum();if(t>=1&&t<=30){var el=$('day-'+t);if(el&&t>1)setTimeout(function(){el.scrollIntoView({block:'start'})},50)}
+}
+
+bind();
+if(state&&state.start)start();else onboard();
+})();
+</script>
+</body>
+</html>

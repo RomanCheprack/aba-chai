@@ -213,3 +213,10 @@ Newest at the bottom. Metrics from Meta Ads, attribution 7d click / 1d view.
 - Totals unchanged: v2 since 11-22: 99.04 ILS, 2,047 impressions, 78 link clicks, 71 LPV, 6 leads, ~16.5 ILS/lead (lead/LPV 8.5%).
 - Meta trend: no data. PageSense not re-read: no paid traffic since the pause.
 - Decision: rule 7, do not reactivate. Waiting for the owner's OK (23rd day paused). Test clock stays at 71 of 100 LPV.
+
+
+## Status 2026-12-17 (experiment 1, day 2 of 7 of delivery) - ad still PAUSED by owner, no change
+- Ad 120251760058210305 still PAUSED (owner, 2026-11-23 22:40); the two older ads also PAUSED. Activity log since 12-15: only the Meta automatic audience entry of 12-15. No spend 11-24 to 12-17. Budget 50 ILS/day, age 35-50, Advantage+ Audience off verified.
+- Totals unchanged: v2 since 11-22: 99.04 ILS, 2,047 impressions, 78 link clicks, 71 LPV, 6 leads, ~16.5 ILS/lead (lead/LPV 8.5%).
+- Meta trend/benchmark: no data. PageSense not re-read: no paid traffic since the pause.
+- Decision: rule 7, do not reactivate. Waiting for the owner's OK (24th day paused). Test clock stays at 71 of 100 LPV.
